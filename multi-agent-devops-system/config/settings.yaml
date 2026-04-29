@@ -1,0 +1,20 @@
+llm:
+  provider: "openai"  # 也可替换为小米MiMo兼容的API
+  api_key: "${LLM_API_KEY}"
+  base_url: "${LLM_BASE_URL}"
+  model_name: "gpt-3.5-turbo"
+
+agents:
+  static_analysis:
+    scan_dir: "./tests/sample_code"
+    rules: ["pep8", "security", "complexity"]
+  test_generation:
+    output_dir: "./tests/generated"
+    test_framework: "pytest"
+  ops_troubleshoot:
+    log_path: "./logs/app.log"
+    alert_rules: ["error", "timeout", "exception"]
+
+pipeline:
+  ci_cd_enabled: true
+  github_actions: true
